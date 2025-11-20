@@ -1,0 +1,30 @@
+    </div>
+    
+    <script>
+        // Auto-refresh crypto data every 30 seconds
+        function refreshCryptoData() {
+            if (window.location.pathname.includes('dashboard.php')) {
+                // Trigger a refresh of the crypto data
+                if (typeof fetchCryptoData === 'function') {
+                    fetchCryptoData();
+                }
+            }
+        }
+        
+        // Refresh every 30 seconds
+        setInterval(refreshCryptoData, 30000);
+        
+        // Handle responsive menu
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (menuBtn && mobileMenu) {
+                menuBtn.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
